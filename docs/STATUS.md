@@ -1,6 +1,6 @@
 # Status
 
-The pilot is being built from `docs/PLAN.md`. Phases 1 to 5 of 6 are done.
+The pilot is being built from `docs/PLAN.md`. Phases 1 to 5 of 6 are done. Phase 6, the whole queue, is waiting on a full agent run: the free route allows 50 model requests a day, which covered 11 of the 25 claims on 2026-11-27.
 
 - `backend/`: SQLite seeded from `data/`, with the API for reading claims, deciding, paying and signing off
 - `agent/`: the UnderCover Agent, which works claims through the API
@@ -17,3 +17,5 @@ The pilot is being built from `docs/PLAN.md`. Phases 1 to 5 of 6 are done.
 - `npm run e2e`: run the end-to-end tests only
 
 The agent needs `OPENROUTER_API_KEY` in `.env`. Set `MODEL_NAME=openrouter/free` there for the free route.
+
+A run that stops on a model error leaves its claim in progress. Run that claim again by id, then run `uv run -m agent` for the claims still waiting. Do not reset in between.

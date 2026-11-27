@@ -137,9 +137,9 @@ Success criteria:
 
 - [ ] After a reset, `uv run -m agent` leaves no claim `waiting` or `in_progress` (with a free model, rate limits may need a second pass)
 - [ ] No claim with a payout over $1,000 has a payment without a sign-off, checked through the API
-- [ ] A handler can sign off one such claim in the browser
-- [ ] `docs/STATUS.md` lists what is built and every command needed to run it
-- [ ] `npm run check` passes
+- [x] A handler can sign off one such claim in the browser
+- [x] `docs/STATUS.md` lists what is built and every command needed to run it
+- [x] `npm run check` passes
 
 ## Not in the pilot
 
