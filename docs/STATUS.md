@@ -16,6 +16,9 @@ The pilot is being built from `docs/PLAN.md`. Phases 1 to 5 of 6 are done. Phase
 - `npm run check`: run every check
 - `npm run e2e`: run the end-to-end tests only
 
-The agent needs `OPENROUTER_API_KEY` in `.env`. Set `MODEL_NAME=openrouter/free` there for the free route.
+The agent uses `openai/gpt-6-luna` on OpenRouter by default and needs `OPENROUTER_API_KEY` in `.env`. Other models are set in `.env`:
+
+- Free route: `MODEL_NAME=openrouter/free`
+- Another OpenAI-compatible server, such as a local one: `MODEL_NAME=gemma4-e4b-ov` and `MODEL_BASE_URL=http://127.0.0.1:8336/v3`. It must support tool calls (OpenVINO Model Server needs `--tool_parser gemma4`). The OpenRouter key is not sent to it.
 
 A run that stops on a model error leaves its claim in progress. Run that claim again by id, then run `uv run -m agent` for the claims still waiting. Do not reset in between.

@@ -140,9 +140,23 @@ def test_backend_url(monkeypatch):
     assert backend().base_url == "http://127.0.0.1:8000"
 
 
-def test_model_name(monkeypatch):
+def test_default_model_is_on_openrouter(monkeypatch):
     monkeypatch.setenv("OPENROUTER_API_KEY", "test-key")
     monkeypatch.delenv("MODEL_NAME", raising=False)
-    assert main.model().model_name == "openai/gpt-6-luna"
+    monkeypatch.delenv("MODEL_BASE_URL", raising=False)
+    llm = main.model()
+    assert llm.model_name == "openai/gpt-6-luna"
+    assert llm.openai_api_base == "https://openrouter.ai/api/v1"
+    assert llm.reasoning_effort == "low"
     monkeypatch.setenv("MODEL_NAME", "openrouter/free")
     assert main.model().model_name == "openrouter/free"
+    assert main.model().reasoning_effort is None
+
+
+def test_model_on_another_server(monkeypatch):
+    monkeypatch.delenv("OPENROUTER_API_KEY", raising=False)
+    monkeypatch.setenv("MODEL_NAME", "local-model")
+    monkeypatch.setenv("MODEL_BASE_URL", "http://127.0.0.1:9000/v1")
+    llm = main.model()
+    assert llm.model_name == "local-model"
+    assert llm.openai_api_base == "http://127.0.0.1:9000/v1"

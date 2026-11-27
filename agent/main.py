@@ -22,12 +22,18 @@ DEFAULT_MODEL = "openai/gpt-6-luna"
 
 
 def model() -> ChatOpenAI:
-    """Return the model named in MODEL_NAME, or GPT-6 Luna by default."""
+    """Return the model set by MODEL_NAME and MODEL_BASE_URL.
+
+    The default is GPT-6 Luna on OpenRouter. The OpenRouter key is not sent to
+    any other server.
+    """
     name = os.getenv("MODEL_NAME")
+    url = os.getenv("MODEL_BASE_URL")
+    key = "not-needed" if url else os.environ["OPENROUTER_API_KEY"]
     return ChatOpenAI(
         model=name or DEFAULT_MODEL,
-        base_url=OPENROUTER_BASE_URL,
-        api_key=SecretStr(os.environ["OPENROUTER_API_KEY"]),
+        base_url=url or OPENROUTER_BASE_URL,
+        api_key=SecretStr(key),
         reasoning_effort=None if name else "low",
     )
 
