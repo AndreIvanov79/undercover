@@ -5,8 +5,9 @@ from contextlib import asynccontextmanager
 
 from fastapi import FastAPI
 
-from backend import records
+from backend import claims, records
 from backend.db import DATA, ROOT, initialize, transaction
+from backend.models import Decision, Payment, Run, SignOff, Step
 from backend.records import Record
 
 
@@ -78,3 +79,57 @@ def get_instructions() -> dict[str, str]:
     """Get the UnderCover Agent's instructions."""
     path = ROOT / "backend" / "instructions.md"
     return {"instructions": path.read_text(encoding="utf-8")}
+
+
+@app.get("/api/claims/{claim_id}/outcome", operation_id="get_claim_outcome")
+def get_claim_outcome(claim_id: str) -> Record:
+    """Get a claim's status, decision, sign-off and payment."""
+    with transaction() as connection:
+        return claims.outcome(connection, claim_id)
+
+
+@app.get("/api/claims/{claim_id}/steps", operation_id="list_claim_steps")
+def list_claim_steps(claim_id: str) -> list[Record]:
+    """List the agent's steps on a claim, oldest first."""
+    with transaction() as connection:
+        return claims.steps(connection, claim_id)
+
+
+@app.post("/api/claims/{claim_id}/runs", operation_id="start_run")
+def start_run(claim_id: str, run: Run) -> Record:
+    """Start an agent run on a claim, replacing any unpaid one."""
+    with transaction(write=True) as connection:
+        claims.start_run(connection, claim_id, run.thread_id)
+        return claims.outcome(connection, claim_id)
+
+
+@app.post("/api/claims/{claim_id}/steps", operation_id="add_claim_step")
+def add_claim_step(claim_id: str, step: Step) -> Record:
+    """Record a step the agent took on a claim."""
+    with transaction(write=True) as connection:
+        claims.add_step(connection, claim_id, step)
+        return claims.outcome(connection, claim_id)
+
+
+@app.post("/api/claims/{claim_id}/decision", operation_id="record_decision")
+def record_decision(claim_id: str, decision: Decision) -> Record:
+    """Record the decision on a claim in progress."""
+    with transaction(write=True) as connection:
+        claims.record_decision(connection, claim_id, decision)
+        return claims.outcome(connection, claim_id)
+
+
+@app.post("/api/claims/{claim_id}/payment", operation_id="pay_claim")
+def pay_claim(claim_id: str, payment: Payment) -> Record:
+    """Pay an approved claim the exact amount of its payout."""
+    with transaction(write=True) as connection:
+        claims.pay(connection, claim_id, payment.amount)
+        return claims.outcome(connection, claim_id)
+
+
+@app.post("/api/claims/{claim_id}/sign-off", operation_id="sign_off_claim")
+def sign_off_claim(claim_id: str, sign_off: SignOff) -> Record:
+    """Sign off a payout over the limit, which pays it."""
+    with transaction(write=True) as connection:
+        claims.sign_off(connection, claim_id, sign_off.handler_id)
+        return claims.outcome(connection, claim_id)

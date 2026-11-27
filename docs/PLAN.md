@@ -78,12 +78,12 @@ The write operations and their rules, tested before any model can call them.
 
 Success criteria:
 
-- [ ] Tests cover the whole life of a claim: approve and pay, approve over the limit and sign off, decline, refer, rerun
-- [ ] Paying a payout of $1,000.00 succeeds without sign-off; $1,000.01 returns 409 and records no payment
-- [ ] After sign-off the claim is `decided` and has exactly one payment
-- [ ] Tests show 409 for: paying a different amount, paying twice, paying a declined or undecided claim, deciding a claim that is not in progress, deciding twice, running a decided or signed-off-pending claim, signing off a claim that is not waiting for it
-- [ ] An approval with a zero payout and a decline with a payout are rejected
-- [ ] `GET /openapi.json` shows an `operation_id` and a one-line description on every operation, and no optional inputs (a test checks this)
+- [x] Tests cover the whole life of a claim: approve and pay, approve over the limit and sign off, decline, refer, rerun
+- [x] Paying a payout of $1,000.00 succeeds without sign-off; $1,000.01 returns 409 and records no payment
+- [x] After sign-off the claim is `decided` and has exactly one payment
+- [x] Tests show 409 for: paying a different amount, paying twice, paying a declined or undecided claim, deciding a claim that is not in progress, deciding twice, running a decided or signed-off-pending claim, signing off a claim that is not waiting for it
+- [x] An approval with a zero payout and a decline with a payout are rejected
+- [x] `GET /openapi.json` shows an `operation_id` and a one-line description on every operation, and no optional inputs (a test checks this)
 
 ## Phase 3: the agent
 
