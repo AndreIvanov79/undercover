@@ -23,6 +23,13 @@ export function Loading({ failed }: Readonly<{ failed: boolean }>) {
   );
 }
 
+/** Warn that what is on screen has stopped updating. */
+export function Stale({ failed }: Readonly<{ failed: boolean }>) {
+  return failed ? (
+    <p role="alert">Cannot reach the backend. This page may be out of date.</p>
+  ) : null;
+}
+
 export function Facts({ facts }: Readonly<{ facts: [string, ReactNode][] }>) {
   return (
     <dl>

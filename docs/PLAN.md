@@ -124,10 +124,10 @@ Success criteria:
 
 Success criteria:
 
-- [ ] `npm run e2e` passes: queue to claim, steps appearing without a reload, and an over-limit claim signed off to `decided`
-- [ ] The end-to-end tests leave `backend/undercover.db` unchanged
-- [ ] Vitest covers polling and the sign-off button, including a refused request
-- [ ] In the browser, during a real `uv run -m agent` run on one claim, steps appear without a reload
+- [x] `npm run e2e` passes: queue to claim, steps appearing without a reload, and an over-limit claim signed off to `decided`
+- [x] The end-to-end tests leave `backend/undercover.db` unchanged
+- [x] Vitest covers polling and the sign-off button, including a refused request
+- [x] In the browser, during a real `uv run -m agent` run on one claim, steps appear without a reload
 
 ## Phase 6: the whole queue
 

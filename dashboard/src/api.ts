@@ -82,8 +82,35 @@ export const endpoints = {
   policy: (id: string) => claimPath(id, "/policy") as Endpoint<Policy>,
   customer: (id: string) => claimPath(id, "/customer") as Endpoint<Customer>,
   outcome: (id: string) => claimPath(id, "/outcome") as Endpoint<Outcome>,
+  steps: (id: string) => claimPath(id, "/steps") as Endpoint<Step[]>,
+  handlers: "/api/handlers" as Endpoint<Handler[]>,
   instructions: "/api/instructions" as Endpoint<{ instructions: string }>,
 };
+
+export interface Step {
+  step_id: number;
+  kind: "tool_call" | "tool_result" | "reply";
+  title: string;
+  detail: string;
+}
+
+export interface Handler {
+  handler_id: string;
+  name: string;
+  can_approve_over_limit: boolean;
+}
+
+/** Sign off a held payout. Returns the backend's reason if it refuses. */
+export async function signOff(claimId: string, handlerId: string) {
+  const response = await fetch(claimPath(claimId, "/sign-off"), {
+    method: "POST",
+    headers: { "Content-Type": "application/json" },
+    body: JSON.stringify({ handler_id: handlerId }),
+  });
+  if (response.ok) return null;
+  const { detail } = (await response.json()) as { detail: string };
+  return detail;
+}
 
 async function get(path: string): Promise<unknown> {
   const response = await fetch(path);
@@ -91,7 +118,8 @@ async function get(path: string): Promise<unknown> {
   return response.json();
 }
 
-export function useApi<T>(path: Endpoint<T>) {
+/** Load an endpoint, and load it again every so many milliseconds if asked. */
+export function useApi<T>(path: Endpoint<T>, every?: number) {
   const [data, setData] = useState<T>();
   const [failed, setFailed] = useState(false);
 
@@ -110,8 +138,22 @@ export function useApi<T>(path: Endpoint<T>) {
   );
 
   useEffect(() => {
-    void load();
-  }, [load]);
+    let timer: number | undefined;
+    let stopped = false;
+    async function poll() {
+      await load();
+      if (every && !stopped) {
+        timer = window.setTimeout(() => void poll(), every);
+      }
+    }
+    void poll();
+    return () => {
+      stopped = true;
+      window.clearTimeout(timer);
+    };
+  }, [load, every]);
 
-  return { data, failed };
+  return { data, failed, reload: load };
 }
+
+export const REFRESH_MS = 1000;

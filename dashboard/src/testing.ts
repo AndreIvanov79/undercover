@@ -91,5 +91,13 @@ export function claimRoutes(outcome: unknown) {
     [`${path}/policy`]: policy,
     [`${path}/customer`]: customer,
     [`${path}/outcome`]: outcome,
+    [`${path}/steps`]: [],
+    "/api/handlers": [
+      {
+        handler_id: "HND-01",
+        name: "Dana Whitfield",
+        can_approve_over_limit: true,
+      },
+    ],
   };
 }

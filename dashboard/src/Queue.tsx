@@ -1,14 +1,15 @@
-import { endpoints, useApi, type Status } from "./api";
-import { Loading, StatusChip } from "./components";
+import { endpoints, REFRESH_MS, useApi, type Status } from "./api";
+import { Loading, Stale, StatusChip } from "./components";
 import { label, money, STATUS_LABELS } from "./format";
 
 export function Queue() {
-  const { data: claims, failed } = useApi(endpoints.claims);
+  const { data: claims, failed } = useApi(endpoints.claims, REFRESH_MS);
   if (!claims) return <Loading failed={failed} />;
 
   return (
     <>
       <h1>Claims queue</h1>
+      <Stale failed={failed} />
       <ul className="counts">
         {(Object.keys(STATUS_LABELS) as Status[]).map((status) => (
           <li key={status} className={`count ${status}`}>
