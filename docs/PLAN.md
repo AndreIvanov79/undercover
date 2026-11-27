@@ -96,10 +96,10 @@ Replace the hello-world agent. `create_agent` keeps it small; the harness comes 
 
 Success criteria:
 
-- [ ] `uv run -m pytest agent` passes with a stub model, covering: approve and pay, an over-limit approval whose payment attempt is blocked, decline, a run with no decision, and both command forms
-- [ ] A test shows the steps stored in order
-- [ ] A test shows no tool accepts a claim id and no tool can sign off
-- [ ] With the backend running, `uv run -m agent CLM-1001` (a real model call) ends with a recorded decision, a reason of two or three sentences and a policy section
+- [x] `uv run -m pytest agent` passes with a stub model, covering: approve and pay, an over-limit approval whose payment attempt is blocked, decline, a run with no decision, and both command forms
+- [x] A test shows the steps stored in order
+- [x] A test shows no tool accepts a claim id and no tool can sign off
+- [x] With the backend running, `uv run -m agent CLM-1001` (a real model call) ends with a recorded decision, a reason of two or three sentences and a policy section
 
 ## Phase 4: the dashboard
 
