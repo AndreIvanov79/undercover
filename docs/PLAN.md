@@ -111,10 +111,10 @@ The three screens that read data, in the brand's fonts and colors, light and dar
 
 Success criteria:
 
-- [ ] `npm run check:ts` passes, with tests for each screen and coverage of at least 80%
-- [ ] In the browser (Playwright MCP): the queue lists 25 claims, a claim opens from it, and the instructions page has no editable field
-- [ ] Screenshots in light and dark mode match `docs/BRAND.md`, and the queue and claim pages fit a 390px wide window without scrolling the page sideways
-- [ ] The browser console shows no errors
+- [x] `npm run check:ts` passes, with tests for each screen and coverage of at least 80%
+- [x] In the browser (Playwright MCP): the queue lists 25 claims, a claim opens from it, and the instructions page has no editable field
+- [x] Screenshots in light and dark mode match `docs/BRAND.md`, and the queue and claim pages fit a 390px wide window without scrolling the page sideways
+- [x] The browser console shows no errors
 
 ## Phase 5: live steps and sign-off
 

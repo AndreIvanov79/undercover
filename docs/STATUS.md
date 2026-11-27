@@ -1,10 +1,11 @@
 # Status
 
-The pilot is being built from `docs/PLAN.md`. Phases 1 to 3 of 6 are done.
+The pilot is being built from `docs/PLAN.md`. Phases 1 to 4 of 6 are done.
 
 - `backend/`: SQLite seeded from `data/`, with the API for reading claims, deciding, paying and signing off
 - `agent/`: the UnderCover Agent, which works claims through the API
-- `dashboard/` and `e2e/`: still the hello-world skeleton
+- `dashboard/`: the queue, each claim in full and the agent's instructions
+- `e2e/`: one test, from the queue to a claim
 
 ## Commands
 
