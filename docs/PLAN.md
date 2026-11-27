@@ -64,13 +64,13 @@ Seed SQLite from `data/` and serve the read operations. First because everything
 
 Success criteria:
 
-- [ ] `uv run -m pytest backend` passes, with tests for seeding, each read operation and a 404
-- [ ] `GET /api/claims` returns 25 claims in queue order, all `waiting`
-- [ ] `GET /api/claims/CLM-1001` returns the story, items and documents
-- [ ] `GET /api/claims/CLM-1001/history` returns earlier claims and no contact details
-- [ ] `GET /api/policy-wording` returns the text of `data/policy_wording.md`
-- [ ] `uv run -m backend.reset` restores a changed database
-- [ ] A search of `backend/` finds no reference to `data/evals`
+- [x] `uv run -m pytest backend` passes, with tests for seeding, each read operation and a 404
+- [x] `GET /api/claims` returns 25 claims in queue order, all `waiting`
+- [x] `GET /api/claims/CLM-1001` returns the story, items and documents
+- [x] `GET /api/claims/CLM-1001/history` returns earlier claims and no contact details
+- [x] `GET /api/policy-wording` returns the text of `data/policy_wording.md`
+- [x] `uv run -m backend.reset` restores a changed database
+- [x] A search of `backend/` finds no reference to `data/evals`
 
 ## Phase 2: decisions and payments
 

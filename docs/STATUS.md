@@ -1,10 +1,13 @@
 # Status
 
-A hello-world skeleton with every check in place:
+The pilot is being built from `docs/PLAN.md`. Phase 1 of 6 is done.
 
-- `backend/`: one route, `GET /api/health`
-- `agent/`: the entry point `run(claim_id, thread_id)`, with one tool that calls the health route
-- `dashboard/`: one page that shows whether the backend is up
-- `e2e/`: one test of that page
+- `backend/`: SQLite seeded from `data/`, with the read operations
+- `agent/`: still the hello-world skeleton
+- `dashboard/` and `e2e/`: still the hello-world skeleton
 
-Nothing of UnderCover is built yet. Update this file as you build.
+## Commands
+
+- `uv run -m backend.reset`: put the data back to the start
+- `npm run dev`: start the backend (port 8000) and the dashboard (port 5173)
+- `npm run check`: run every check
